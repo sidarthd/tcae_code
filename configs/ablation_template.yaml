@@ -1,0 +1,36 @@
+# Copy this file (or pass --disable_loss / --temporal_encoder on the CLI)
+# to reproduce each row of the ablation table (Table IV in the paper).
+# Start from configs/driving.yaml and override just the relevant keys.
+#
+# Row "- Temporal cycle loss (L_cyc^T)":
+#   loss_weights.cyc_t: 0.0
+#
+# Row "- Spatial cycle loss (L_cyc^S)":
+#   loss_weights.cyc_s: 0.0
+#
+# Row "- Cross-branch alignment (L_align)":
+#   loss_weights.align: 0.0
+#
+# Row "- Self-supervised pretraining":
+#   ssl_pretrain.enabled: false
+#
+# Row "GRU -> Transformer temporal encoder":
+#   model.temporal_encoder: transformer
+#
+# Example: reproduce "- Temporal cycle loss" using the CLI instead of a
+# separate file:
+#   python scripts/finetune.py --config configs/driving.yaml \
+#       --disable_loss cyc_t --run_name driving_no_cyc_t
+
+data:
+  dataset_name: driving
+  manifest_path: data/driving_manifest.csv
+  is_nir: true
+
+loss_weights:
+  cyc_t: 0.0   # <-- example override; edit per the table above
+
+train:
+  run_name: driving_ablation_no_cyc_t
+  checkpoint_dir: checkpoints/driving_ablation_no_cyc_t
+  log_dir: logs/driving_ablation_no_cyc_t

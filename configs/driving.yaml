@@ -1,0 +1,48 @@
+data:
+  dataset_name: driving
+  manifest_path: data/driving_manifest.csv
+  frame_size: 224
+  clip_len: 16
+  fps_sample: 10
+  num_workers: 8
+  batch_size: 32
+  is_nir: true       # near-infrared in-cabin footage -> replicate to 3ch
+
+model:
+  backbone: resnet18
+  spatial_latent_dim: 256
+  temporal_encoder: gru       # use "transformer" for the Table IV variant
+  temporal_hidden_dim: 256
+  temporal_layers: 2
+  transformer_heads: 8
+  fusion_heads: 4
+  num_aus: 9
+
+loss_weights:
+  rec_s: 1.0
+  cyc_s: 0.5
+  cyc_t: 0.5
+  align: 0.3
+  cls: 1.0
+
+ssl_pretrain:
+  enabled: true      # set false to reproduce the "no SSL pretrain" ablation row
+  epochs: 60
+  lr: 1.0e-4
+
+finetune:
+  epochs: 40
+  lr: 1.0e-4
+  cls_anneal_epochs: 5
+
+train:
+  optimizer: adam
+  weight_decay: 1.0e-5
+  lr_schedule: cosine
+  grad_clip: 5.0
+  seed: 42
+  device: cuda
+  checkpoint_dir: checkpoints/driving
+  log_dir: logs/driving
+  run_name: driving_full
+  early_stopping_patience: 8
