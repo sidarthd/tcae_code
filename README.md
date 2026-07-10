@@ -1,5 +1,5 @@
 [README.md](https://github.com/user-attachments/files/29854971/README.md)
-# tcae_code# Twin Cycle Autoencoder (TCA) for Spatiotemporal AU Detection for Driver Monitoring
+# tcae_code# Spatiotemporal Facial Action Unit Detection using Twin Cycle Autoencoders for Driver Monitoring
 
 Reference implementation accompanying the paper *"Spatiotemporal Facial Action
 Unit Detection using Twin Cycle Autoencoders for Driver Monitoring."*
